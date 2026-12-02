@@ -16,18 +16,18 @@ assert.ok(match, "Die Seite stellt die Galeriedaten als eingebettetes JSON berei
 
 const data = JSON.parse(match[1]);
 assert.ok(Array.isArray(data.images), "Das Galerie-JSON enthält ein images-Array.");
-assert.equal(data.images.length, 75, "Alle 69 Bilder und 6 Videos sind erfasst.");
+assert.equal(data.images.length, 84, "Alle 77 Bilder und 7 Videos sind erfasst.");
 assert.equal(typeof data.tagLabels?.en, "object", "Die Tags besitzen englische Anzeigenamen.");
 
 assert.equal(
   data.images.filter((image) => image.type === "image").length,
-  69,
-  "Die Galerie enthält 69 Bilder."
+  77,
+  "Die Galerie enthält 77 Bilder."
 );
 assert.equal(
   data.images.filter((image) => image.type === "video").length,
-  6,
-  "Die Galerie enthält 6 Videos."
+  7,
+  "Die Galerie enthält 7 Videos."
 );
 
 for (const tag of data.tagOrder) {
@@ -108,7 +108,7 @@ for (const [index, image] of data.images.entries()) {
   events.add(image.event);
 }
 
-assert.equal(events.size, 18, "Die Medien sind in 18 Eventgruppen gegliedert.");
+assert.equal(events.size, 19, "Die Medien sind in 19 Eventgruppen gegliedert.");
 assert.match(
   html,
   /function\s+renderGallery\s*\(/,

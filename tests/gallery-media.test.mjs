@@ -86,6 +86,7 @@ test("the real manifest resolves to the approved descending event order", () => 
   assert.deepEqual(
     Array.from(gallery.groupItems(galleryData().images), (group) => group.event),
     [
+      "R42 2026",
       "Vauyage to space 2026",
       "Feel Free 2026",
       "Realitätärätätä 2026",
